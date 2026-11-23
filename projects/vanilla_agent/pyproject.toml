@@ -1,0 +1,17 @@
+# Project 1 of 4: the agent built by hand, with only the model provider's SDK.
+# Sections 1-6 of the course. See specs/vanilla_agent/.
+
+[project]
+name = "vanilla-agent"
+version = "0.1.0"
+description = "A support agent for a made-up tea shop, built by hand: one model call, then tools, then a loop."
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=3.57.0",        # the official OpenAI SDK (Responses API)
+    "python-dotenv>=1.2.4",  # reads OPENAI_API_KEY from .env into the environment
+]
+
+[build-system]
+# uv's own build backend. It finds the code in src/vanilla_agent/.
+requires = ["uv_build>=0.11.8,<0.12"]
+build-backend = "uv_build"

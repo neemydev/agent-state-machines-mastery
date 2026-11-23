@@ -7,7 +7,7 @@ name = "agent-state-machines-mastery"
 version = "0.1.0"
 requires-python = ">=3.13"
 # Add each project package here when it exists, so `uv run pytest` here can import and test all of them.
-dependencies = []
+dependencies = ["vanilla-agent"]
 
 [dependency-groups]
 dev = [
@@ -17,7 +17,11 @@ dev = [
 
 [tool.uv.workspace]
 # List each project package here when we add it, e.g. "projects/vanilla_agent".
-members = []
+members = ["projects/vanilla_agent"]
+
+[tool.uv.sources]
+# "vanilla-agent" comes from this repo (the workspace), not from PyPI.
+vanilla-agent = { workspace = true }
 
 [tool.pytest.ini_options]
 # Let pytest run `async def` tests without an extra decorator on each one.

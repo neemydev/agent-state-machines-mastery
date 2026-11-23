@@ -15,7 +15,7 @@ Layer 0  The model API         messages in, one message out                     
 ```
 
 ## Part A — What an agent is (no frameworks) · project `vanilla_agent`
-- [ ] 1. One model call (in progress) — messages in, one message out. The model remembers nothing; you keep the history.
+- [x] 1. One model call — messages in, one message out. The model remembers nothing; you keep the history. · spec `vanilla_agent/001-one-model-call`
 - [ ] 2. One tool call — the model asks for a tool; your code runs it and sends the result back.
 - [ ] 3. The agent loop — step 2 inside a `while` loop. This is an agent.
 - [ ] 4. Where the loop hurts — step limits, tool errors, more tools. Why frameworks exist.

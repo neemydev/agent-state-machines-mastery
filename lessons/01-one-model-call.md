@@ -161,12 +161,23 @@ keep its line of thought. In section 2 the output will also hold tool calls, and
 This is fine for learning. If you ever set `store=False`, passing reasoning items back needs
 one more setting (`include=["reasoning.encrypted_content"]`). We will not need it now.
 
-## What we have not checked yet
+## Checked in spec 001
 
-The docs pages I read confirm `max_output_tokens`, `reasoning`, `store`, `instructions`,
-`output_text` and the multi-turn pattern. They did **not** clearly show three fields:
-`status`, `incomplete_details.reason` and the `usage` field names.
-The names above match the API reference summary. We confirm them with one real call in spec 001.
+All field names in this lesson were confirmed in spec 001, in two ways:
+
+- **From the SDK's own types** (`openai` 3.57.0):
+  - `status` is one of `completed`, `failed`, `in_progress`, `cancelled`, `queued`, `incomplete`.
+  - `incomplete_details.reason` is one of `max_output_tokens`, `max_messages`, `content_filter`, `steered`.
+  - `usage` has `input_tokens`, `output_tokens`, `output_tokens_details.reasoning_tokens` and `total_tokens`.
+- **From real calls to `gpt-6-luna`.** A two-turn test chat remembered the name "Sam" through the history list.
+
+What the real run taught us:
+
+- **A reasoning item is not always there.** At effort `low`, for easy questions, the model often
+  does not reason at all (`reasoning_tokens = 0`), and `output` holds only the `message` item.
+  This is why we read `output_text`, or look for `type == "message"`, and never use a fixed position.
+- **Models use emoji.** The first real reply had a tea emoji, and printing it crashed the chat
+  on a Windows pipe (old `cp1252` encoding). The chat now writes UTF-8.
 
 ## Connects to
 - **Before:** nothing. This is layer 0, the base of everything.
