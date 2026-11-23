@@ -1,0 +1,103 @@
+<div align="center">
+
+# Agent State Machines Mastery
+
+**Learning how AI agents work — from a plain Python loop to LangChain's `create_agent` —
+and how a state machine controls what an agent may do.**
+
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-state%20machines-1C3C3C)](https://docs.langchain.com)
+[![LangChain](https://img.shields.io/badge/LangChain-create__agent-1C3C3C)](https://docs.langchain.com)
+[![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9)](https://docs.astral.sh/uv/)
+[![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)](tests/)
+
+[Projects](#-the-four-projects) ·
+[The layers](#-the-layers) ·
+[Quick start](#-quick-start) ·
+[How this repo is built](#-how-this-repo-is-built) ·
+[Learning notes](#-learning-notes)
+
+<sub>A personal learning project.</sub>
+
+</div>
+
+---
+
+## 🎯 The four projects
+
+The same support agent, built four times, one layer higher each time. Comparing them is the lesson.
+
+| | Project | What it builds | Status |
+|:---:|---|---|:---:|
+| 🧱 | `projects/vanilla_agent/` | The agent loop and a step machine in plain Python | 🔜 Next |
+| 🕸️ | `projects/langgraph_agent/` | The same agent as a LangGraph `StateGraph` | ⏳ Planned |
+| 🧩 | `projects/langchain_agent/` | The same agent with `create_agent` and middleware | ⏳ Planned |
+| 💾 | `projects/persistent_agent/` | Memory across turns, pauses for a human, capstone | ⏳ Planned |
+
+## 🧭 The layers
+
+```text
+Layer 4  Business steps        idle → complaint_filed → ...  (a field in the state + rules)
+            ▲ lives inside
+Layer 3  create_agent          a ready-made graph: model → tools → model → ... → reply
+            ▲ built with
+Layer 2  LangGraph StateGraph  nodes (do work), edges (what runs next), state (shared data)
+            ▲ automates
+Layer 1  A plain Python loop   while the model asks for a tool: run it, send the result back
+            ▲ calls
+Layer 0  The model API         messages in, one message out. No memory, no tools run.
+```
+
+The full 15-section curriculum: [`progress/course-tracker.md`](progress/course-tracker.md).
+New to these words? See the [glossary](GLOSSARY.md).
+
+## 🚀 Quick start
+
+You need: **Python 3.13** and **[uv](https://docs.astral.sh/uv/)**.
+
+```bash
+git clone <this repo>
+cd agent-state-machines-mastery
+
+cp .env.example .env      # then fill in your own key
+uv sync                   # install dependencies
+uv run pytest             # run the tests
+```
+
+## 🛠️ How this repo is built
+
+Every feature is learned, then planned, then coded, following Anthropic's
+[AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
+Each step writes a file, and each file is approved before the next step starts.
+
+```text
+lesson  →  intent.md  →  spec.md  →  plan.md  →  build  →  tested
+ learn      what/why     behavior    files+proof   code     proof in plan.md
+```
+
+```text
+.
+├── projects/            # the four agent projects
+├── lessons/             # one lesson note per curriculum section
+├── specs/               # intent → spec → plan for every feature
+├── tests/               # repo-level tests (the hooks)
+├── progress/            # learning diary and curriculum tracker
+└── GLOSSARY.md          # every key term, in 2-3 simple lines
+```
+
+## 📚 Learning notes
+
+| | |
+|---|---|
+| 📘 Curriculum | [`progress/course-tracker.md`](progress/course-tracker.md) |
+| 📝 Lesson notes | [`lessons/`](lessons/) |
+| 📖 Glossary | [`GLOSSARY.md`](GLOSSARY.md) |
+| 📅 Learning diary | [`progress/log.md`](progress/log.md) |
+| 🔎 Docs | [LangChain docs](https://docs.langchain.com) · [LangChain Academy](https://academy.langchain.com) |
+| 🧪 How we work | [AI-native SDLC playbook](https://academy.claude.com/courses/ai-native-sdlc-playbook) |
+
+---
+
+<div align="center">
+<sub>Built while learning, by <a href="https://github.com/neemydev">neemydev</a>.</sub>
+</div>
