@@ -3,9 +3,35 @@
 Short, simple explanations of the terms, features and ideas used in this project.
 Each entry is 2-3 lines. Grouped by topic, A-Z inside each group.
 
-**Contents:** [Agents](#agents) · [State machines](#state-machines) · [LangGraph](#langgraph) · [LangChain](#langchain) · [How we work (SDLC)](#how-we-work-sdlc) · [Claude Code](#claude-code)
+**Contents:** [Model calls](#model-calls) · [Agents](#agents) · [State machines](#state-machines) · [LangGraph](#langgraph) · [LangChain](#langchain) · [How we work (SDLC)](#how-we-work-sdlc) · [Claude Code](#claude-code)
 
 ---
+
+## Model calls
+
+### Instructions
+Standing guidance sent with every model call, separate from the chat. Often called the "system prompt".
+In OpenAI's Responses API it is the `instructions=` parameter, e.g. `"You are a support agent for a tea shop."`
+
+### Output item
+One piece of a model's reply. In the Responses API, `response.output` is a list of items, each with a `type`:
+`"reasoning"`, `"message"`, and later `"function_call"`. The answer text is in the `"message"` item.
+
+### Reasoning tokens
+Hidden "thinking" the model does before it answers. You never see the text, but you pay for it as output tokens.
+They also count toward `max_output_tokens`. Shown in `usage.output_tokens_details.reasoning_tokens`.
+
+### Role
+Who said a message in the chat history: `user` (the person, or your code) or `assistant` (the model).
+Example: `{"role": "user", "content": "Do you sell green tea?"}`.
+
+### Stateless
+Keeps nothing between calls. The model API is stateless: each call starts from zero,
+so your code must send the whole message history every time.
+
+### Token
+A small piece of text, about 3-4 characters of English. Models read and write in tokens,
+and you pay per token, for input and output. Limits like `max_output_tokens` are counted in tokens.
 
 ## Agents
 
