@@ -9,13 +9,25 @@ Each entry is 2-3 lines. Grouped by topic, A-Z inside each group.
 
 ## Model calls
 
+### call_id
+The ID that links a tool request to its result, e.g. `"call_1"`. The model puts it on each `function_call` item.
+Your `function_call_output` must use the same `call_id`, so the model knows which result answers which request.
+
+### Function call item
+An output item where the model asks your code to run a tool, instead of answering.
+It has `type: "function_call"`, a `name`, a `call_id`, and `arguments` as a JSON **string**, e.g. `'{"tea": "oolong"}'`.
+
+### Function call output
+The item your code adds to the history after running a tool:
+`{"type": "function_call_output", "call_id": "call_1", "output": '{"price": 12.0, "in_stock": 0}'}`. The output is a string.
+
 ### Instructions
 Standing guidance sent with every model call, separate from the chat. Often called the "system prompt".
 In OpenAI's Responses API it is the `instructions=` parameter, e.g. `"You are a support agent for a tea shop."`
 
 ### Output item
 One piece of a model's reply. In the Responses API, `response.output` is a list of items, each with a `type`:
-`"reasoning"`, `"message"`, and later `"function_call"`. The answer text is in the `"message"` item.
+`"reasoning"`, `"message"` or `"function_call"`. The answer text is in the `"message"` item.
 
 ### Reasoning tokens
 Hidden "thinking" the model does before it answers. You never see the text, but you pay for it as output tokens.
@@ -29,9 +41,17 @@ Example: `{"role": "user", "content": "Do you sell green tea?"}`.
 Keeps nothing between calls. The model API is stateless: each call starts from zero,
 so your code must send the whole message history every time.
 
+### Strict mode
+`"strict": True` on a tool. The model's arguments then always match your schema exactly.
+It needs `"additionalProperties": False`, and every property listed in `required`.
+
 ### Token
 A small piece of text, about 3-4 characters of English. Models read and write in tokens,
 and you pay per token, for input and output. Limits like `max_output_tokens` are counted in tokens.
+
+### Tool schema
+The description of a tool that you send to the model in `tools=`: its `name`, a `description`, and its
+`parameters` (a JSON schema). The model reads only this, never your Python function.
 
 ## Agents
 
@@ -48,8 +68,9 @@ The list of all messages so far (user, model, tool results). The model remembers
 so your code sends the whole list every time.
 
 ### Tool (tool call)
-A function your code offers the model, described by a name and arguments.
-The model never runs it. It returns a request like `{"name": "get_weather", "args": {"city": "Leeds"}}`, and your code runs it.
+A function your code offers the model, described by a [tool schema](#tool-schema).
+The model never runs it. It returns a [function call item](#function-call-item) like
+`look_up_tea` `'{"tea": "oolong"}'`. Your code runs it and sends back a [function call output](#function-call-output).
 
 ## State machines
 

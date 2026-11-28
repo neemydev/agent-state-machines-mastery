@@ -16,7 +16,7 @@ Layer 0  The model API         messages in, one message out                     
 
 ## Part A — What an agent is (no frameworks) · project `vanilla_agent`
 - [x] 1. One model call — messages in, one message out. The model remembers nothing; you keep the history. · spec `vanilla_agent/001-one-model-call`
-- [ ] 2. One tool call — the model asks for a tool; your code runs it and sends the result back.
+- [x] 2. One tool call — the model asks for a tool; your code runs it and sends the result back. · spec `vanilla_agent/002-one-tool-call`
 - [ ] 3. The agent loop — step 2 inside a `while` loop. This is an agent.
 - [ ] 4. Where the loop hurts — step limits, tool errors, more tools. Why frameworks exist.
 
@@ -44,6 +44,14 @@ Layer 0  The model API         messages in, one message out                     
 All four projects build the same kind of agent: a support agent for a made-up shop.
 It can answer questions with a fake catalog tool, and later file a complaint or a lead.
 The same agent, one layer higher each time, makes the comparison clear. We pick the shop in the first intent.
+
+---
+
+# Side tasks
+
+- [ ] Streaming status messages — after section 3. Stream the agent loop and show live status in the terminal
+  ("Checking the tea catalog...") from `response.output_item.added` events, and the answer word by word
+  from `response.output_text.delta`. Spec: `vanilla_agent/00X-streaming-status`.
 
 ---
 

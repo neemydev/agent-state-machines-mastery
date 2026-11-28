@@ -12,6 +12,7 @@ Why build real `Response` objects (not plain dicts)?
 The helpers are pytest fixtures (not imports), so they work from any test file.
 """
 import itertools
+import json
 
 import httpx2
 import openai
@@ -60,6 +61,39 @@ def _make_response(
                 "output_tokens_details": {"reasoning_tokens": reasoning_tokens},
                 "total_tokens": input_tokens + output_tokens,
             },
+        }
+    )
+
+
+def _make_tool_calls(*calls: tuple[str, dict, str]) -> Response:
+    """Build a real SDK Response where the model asks for tools instead of answering.
+
+    Each call is (name, arguments, call_id), for example ("look_up_tea", {"tea": "oolong"}, "call_1").
+    """
+    n = next(_ids)
+    output = [{"type": "reasoning", "id": f"rs_{n}", "summary": []}]
+    for i, (name, arguments, call_id) in enumerate(calls):
+        output.append(
+            {
+                "type": "function_call",
+                "id": f"fc_{n}_{i}",
+                "call_id": call_id,
+                "name": name,
+                "arguments": json.dumps(arguments),  # the API sends arguments as a JSON STRING
+                "status": "completed",
+            }
+        )
+    return Response.model_validate(
+        {
+            "id": f"resp_{n}",
+            "object": "response",
+            "created_at": 0,
+            "model": "gpt-6-luna",
+            "parallel_tool_calls": True,
+            "tool_choice": "auto",
+            "tools": [],
+            "status": "completed",
+            "output": output,
         }
     )
 
@@ -114,6 +148,11 @@ def _auth_error(message: str) -> openai.AuthenticationError:
 @pytest.fixture
 def make_response():
     return _make_response
+
+
+@pytest.fixture
+def make_tool_calls():
+    return _make_tool_calls
 
 
 @pytest.fixture
