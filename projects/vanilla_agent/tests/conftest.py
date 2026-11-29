@@ -65,13 +65,24 @@ def _make_response(
     )
 
 
-def _make_tool_calls(*calls: tuple[str, dict, str]) -> Response:
+def _make_tool_calls(*calls: tuple[str, dict, str], text: str | None = None) -> Response:
     """Build a real SDK Response where the model asks for tools instead of answering.
 
     Each call is (name, arguments, call_id), for example ("look_up_tea", {"tea": "oolong"}, "call_1").
+    With `text`, the reply ALSO holds a short message, like "Let me check..." before the tool requests.
     """
     n = next(_ids)
     output = [{"type": "reasoning", "id": f"rs_{n}", "summary": []}]
+    if text is not None:
+        output.append(
+            {
+                "type": "message",
+                "id": f"msg_{n}",
+                "role": "assistant",
+                "status": "completed",
+                "content": [{"type": "output_text", "text": text, "annotations": []}],
+            }
+        )
     for i, (name, arguments, call_id) in enumerate(calls):
         output.append(
             {
