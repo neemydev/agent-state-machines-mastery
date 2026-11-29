@@ -29,6 +29,10 @@ In OpenAI's Responses API it is the `instructions=` parameter, e.g. `"You are a 
 One piece of a model's reply. In the Responses API, `response.output` is a list of items, each with a `type`:
 `"reasoning"`, `"message"` or `"function_call"`. The answer text is in the `"message"` item.
 
+### Parallel tool calls
+Several `function_call` items in one model reply. Example: "How much is black and green?" gives two
+`look_up_tea` requests at once. Your code runs each one and sends back each result with its own `call_id`.
+
 ### Reasoning tokens
 Hidden "thinking" the model does before it answers. You never see the text, but you pay for it as output tokens.
 They also count toward `max_output_tokens`. Shown in `usage.output_tokens_details.reasoning_tokens`.
@@ -63,14 +67,38 @@ It stops when the model writes a reply instead of asking for a tool.
 The `while` loop at the heart of every agent: send messages to the model; if it asks for a tool,
 run the tool, add the result to the messages, and go again. If not, return its reply.
 
+### Error as a tool result
+Sending a tool's error back to the model as a normal `function_call_output`, instead of crashing.
+Example: `{"error": "We do not sell jasmine. Call list_teas for the names."}`. The model reads it and recovers.
+
+### Guard
+A check in your code that stops a bad outcome, whatever the model does.
+Examples: a round limit, or a `try/except` around every tool run.
+
 ### Message history
 The list of all messages so far (user, model, tool results). The model remembers nothing between calls,
 so your code sends the whole list every time.
+
+### Round (tool round)
+One trip around the agent loop: one model call, plus running the tools it asked for.
+"What's your cheapest tea in stock?" may take 3 rounds: list the teas, look them up, answer.
+
+### Round limit (step limit)
+The most rounds the agent loop may run before it gives up, e.g. `MAX_ROUNDS = 5`.
+`for rounds in range(1, MAX_ROUNDS + 1)` always ends; `while True` can run forever.
+
+### Stop condition
+The rule that ends the agent loop. Ours: the model's reply has **no** `function_call` items.
+Some text in the reply is not enough. "Let me check..." plus a tool request means keep going.
 
 ### Tool (tool call)
 A function your code offers the model, described by a [tool schema](#tool-schema).
 The model never runs it. It returns a [function call item](#function-call-item) like
 `look_up_tea` `'{"tea": "oolong"}'`. Your code runs it and sends back a [function call output](#function-call-output).
+
+### Tool dispatch
+Picking the right function from the tool name the model sent. The simplest way is a dict:
+`TOOL_FUNCTIONS = {"list_teas": list_teas, "look_up_tea": look_up_tea}`, then `TOOL_FUNCTIONS[call.name]`.
 
 ## State machines
 
@@ -94,6 +122,10 @@ for example "if the model asked for a tool, go to `tools`; else stop".
 ### Node
 One step of work in a graph: a function that reads the state and returns an update to it.
 Example: the `model` node calls the model; the `tools` node runs the tools it asked for.
+
+### Recursion limit
+LangGraph's round limit: the most steps one run may take. Past it, LangGraph raises `GraphRecursionError`.
+Set it with `{"recursion_limit": 10}` in the config. The Python default is very high (10,007 since 1.1.4).
 
 ### StateGraph
 LangGraph's class for building a state machine: you add nodes, edges and a state shape, then compile it.
