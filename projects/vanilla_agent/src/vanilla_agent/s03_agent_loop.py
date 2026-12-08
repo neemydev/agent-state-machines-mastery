@@ -1,6 +1,6 @@
 """The agent loop: call the model, run its tools, and repeat until it stops asking for tools.
 
-Run it:  uv run python -m vanilla_agent.agent_loop
+Run it:  uv run python -m vanilla_agent.s03_agent_loop
 """
 import json
 

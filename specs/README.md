@@ -37,31 +37,18 @@ Small sections and small fixes may use a folder with only `plan.md`.
 
 Templates are in `_templates/`. Shortcuts: `/lesson` (step 0), `/new-spec` (steps 1-2), `/plan` (step 3 onwards).
 
-## Branches
+## Git: we work on `main`
 
-Each feature gets its own git branch, named like its spec folder. No `develop` branch.
-`main` always holds finished, working code.
+All work happens directly on `main`. No feature branches and no Pull Requests.
 
 ```bash
-# Start (before /new-spec writes anything)
-git switch main
-git pull
-git switch -c vanilla_agent/003-agent-loop
-
-# Work: intent → spec → plan → build → test. Commit on this branch.
-
 # Finish (after plan.md is Tested)
-git push -u origin vanilla_agent/003-agent-loop
-#   → on GitHub: open a Pull Request, read the changes, click "Merge"
-git switch main
-git pull
-git branch -d vanilla_agent/003-agent-loop
+git add <the files you changed>
+git commit -m "<the message Claude gives you>"
+git push
 ```
 
-Until the repo has a GitHub remote, skip `git pull` and `git push`, and merge locally instead:
-`git switch main` then `git merge --no-ff vanilla_agent/003-agent-loop`.
-
-You make the commits, push, and merge. Claude reminds you of these steps.
+You make the commits and push. Claude gives you a ready-to-copy commit message.
 
 ## Status words
 

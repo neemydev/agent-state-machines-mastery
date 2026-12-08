@@ -1,6 +1,6 @@
 """One tool call: the model asks for a tool, our code runs it, the model answers.
 
-Run it:  uv run python -m vanilla_agent.one_tool_call "How much is your oolong?"
+Run it:  uv run python -m vanilla_agent.s02_one_tool_call "How much is your oolong?"
 """
 import json
 import sys

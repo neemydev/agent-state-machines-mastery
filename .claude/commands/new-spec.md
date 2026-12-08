@@ -10,8 +10,7 @@ If the project is not clear, ask which one.
 
 **Stage 1 - intent.md**
 1. Pick the next number inside `specs/<project>/` (001, 002, ...) and a short feature name (lowercase, dashes).
-   **Branch check:** run `git branch --show-current`. If it is not `<project>/<NNN>-<feature>`, give the user
-   the "Start" commands from `specs/README.md` (Branches) with this name, and wait until they have run them.
+   We work on `main`, so no branch is needed.
 2. Check that the matching lesson exists in `lessons/`. If not, suggest `/lesson` first.
 3. Ask the user a few simple questions, one at a time, like an analyst: problem, outcome, what they want to learn, limits.
 4. Copy `specs/_templates/intent.md` to `specs/<project>/<NNN>-<feature>/intent.md` and fill it in with their words. Status: `Draft`.

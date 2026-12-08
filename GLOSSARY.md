@@ -102,6 +102,18 @@ Picking the right function from the tool name the model sent. The simplest way i
 
 ## State machines
 
+### Event
+Something that happens and may move the machine to a new state. Events are actions (verbs).
+Example: `pay`, `ship`, `cancel`. If the current state has no rule for the event, it is refused.
+
+### Final state
+A state with no moves out. The story ends there.
+Example: a tea order that is `cancelled` or `refunded`.
+
+### Start state
+The state every new thing begins in.
+Example: every new tea order starts as `placed`.
+
 ### State
 Where the system is right now, from a fixed list. Example: an order is `placed`, `paid` or `shipped`.
 
@@ -112,6 +124,10 @@ Example: an order cannot go from `placed` to `shipped` without `paid`.
 ### Transition
 One allowed move from one state to another, caused by an event.
 Example: the event "payment received" moves an order from `placed` to `paid`.
+
+### Transition table
+All the allowed moves of a state machine, written as data in one place.
+Example: `{("placed", "pay"): "paid", ...}`. Any move not in the table is forbidden by default.
 
 ## LangGraph
 

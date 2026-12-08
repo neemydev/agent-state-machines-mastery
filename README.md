@@ -29,10 +29,23 @@ The same support agent, built four times, one layer higher each time. Comparing 
 
 | | Project | What it builds | Status |
 |:---:|---|---|:---:|
-| 🧱 | `projects/vanilla_agent/` | The agent loop and a step machine in plain Python | 🔜 Next |
+| 🧱 | `projects/vanilla_agent/` | The agent loop and a step machine in plain Python | 🟡 Sections 1-5 |
 | 🕸️ | `projects/langgraph_agent/` | The same agent as a LangGraph `StateGraph` | ⏳ Planned |
 | 🧩 | `projects/langchain_agent/` | The same agent with `create_agent` and middleware | ⏳ Planned |
 | 💾 | `projects/persistent_agent/` | Memory across turns, pauses for a human, capstone | ⏳ Planned |
+
+### 🧱 vanilla_agent, section by section
+
+Each code file starts with its section number (`s01_`, `s02_`, ...), so the files sort in the order they were learned.
+Run any of them with `uv run python -m vanilla_agent.<file name without .py>`.
+
+| # | Section | Lesson | Spec | Code |
+|:---:|---|---|---|---|
+| 1 | One model call | [01](lessons/01-one-model-call.md) | [001](specs/vanilla_agent/001-one-model-call/) | [s01_chat.py](projects/vanilla_agent/src/vanilla_agent/s01_chat.py) · [s01_session.py](projects/vanilla_agent/src/vanilla_agent/s01_session.py) · [s01_view.py](projects/vanilla_agent/src/vanilla_agent/s01_view.py) |
+| 2 | One tool call | [02](lessons/02-one-tool-call.md) | [002](specs/vanilla_agent/002-one-tool-call/) | [s02_one_tool_call.py](projects/vanilla_agent/src/vanilla_agent/s02_one_tool_call.py) |
+| 3 | The agent loop | [03](lessons/03-agent-loop.md) | [003](specs/vanilla_agent/003-agent-loop/) | [s03_agent_loop.py](projects/vanilla_agent/src/vanilla_agent/s03_agent_loop.py) |
+| 4 | Where the loop hurts (guards) | [04](lessons/04-where-the-loop-hurts.md) | [004](specs/vanilla_agent/004-loop-guards/) | [s04_guarded_agent.py](projects/vanilla_agent/src/vanilla_agent/s04_guarded_agent.py) |
+| 5 | State machine basics | [05](lessons/05-state-machine-basics.md) | [005](specs/vanilla_agent/005-order-state-machine/) | [s05_order_machine.py](projects/vanilla_agent/src/vanilla_agent/s05_order_machine.py) |
 
 ## 🧭 The layers
 

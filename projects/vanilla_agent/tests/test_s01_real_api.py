@@ -12,7 +12,7 @@ from dotenv import dotenv_values
 from openai import OpenAI
 
 from vanilla_agent import config
-from vanilla_agent.session import ChatSession
+from vanilla_agent.s01_session import ChatSession
 
 # Read the key without putting it into os.environ, so other tests are not affected.
 API_KEY = os.environ.get("OPENAI_API_KEY") or dotenv_values().get("OPENAI_API_KEY")

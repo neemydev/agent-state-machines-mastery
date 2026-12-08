@@ -9,7 +9,7 @@ import sys
 
 import pytest
 
-from vanilla_agent import chat
+from vanilla_agent import s01_chat as chat  # "as chat": the rest of this file keeps using the short name
 
 FAKE_KEY = "sk-test-SECRET-123"
 

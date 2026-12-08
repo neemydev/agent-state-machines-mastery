@@ -6,7 +6,7 @@ import pytest
 from dotenv import dotenv_values
 from openai import OpenAI
 
-from vanilla_agent.guarded_agent import (
+from vanilla_agent.s04_guarded_agent import (
     LIMIT_MESSAGE,
     MAX_ROUNDS,
     TOOL_FUNCTIONS,

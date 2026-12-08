@@ -10,7 +10,7 @@ and tool errors turned into messages the model can read. Every guard is more cod
 and that is why agent frameworks exist.
 
 ## Why it matters
-Your agent in [agent_loop.py](../projects/vanilla_agent/src/vanilla_agent/agent_loop.py) has four weak spots:
+Your agent in [s03_agent_loop.py](../projects/vanilla_agent/src/vanilla_agent/s03_agent_loop.py) has four weak spots:
 
 | Weak spot | What happens | How bad |
 |---|---|---|
@@ -156,7 +156,7 @@ you still choose its value.
 No code. On paper or in a text file.
 
 1. With `MAX_ROUNDS = 5`, a model that **always** asks for a tool makes how many model calls? What does the user see?
-2. You want a third tool, `place_order(tea, quantity)`. List every place in `agent_loop.py` you must change.
+2. You want a third tool, `place_order(tea, quantity)`. List every place in `s03_agent_loop.py` you must change.
 3. The model asks for `look_up_coffee`, which does not exist. Follow the new code: which line catches it,
    and what does the model get back?
 

@@ -6,7 +6,7 @@ import pytest
 from dotenv import dotenv_values
 from openai import OpenAI
 
-from vanilla_agent.one_tool_call import TOOLS, ask, look_up_tea
+from vanilla_agent.s02_one_tool_call import TOOLS, ask, look_up_tea
 
 QUESTION = {"role": "user", "content": "How much is your oolong?"}
 

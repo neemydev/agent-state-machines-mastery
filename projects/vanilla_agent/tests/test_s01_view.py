@@ -1,5 +1,5 @@
 """The "show me everything" view: what comes back from a call, and the history."""
-from vanilla_agent.view import format_history, format_reply
+from vanilla_agent.s01_view import format_history, format_reply
 
 
 def test_reply_shows_every_output_item(make_response):

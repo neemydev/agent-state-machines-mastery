@@ -1,4 +1,8 @@
-# Agent State Machines — Learning Project
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Agent State Machines — Learning Project
 
 This project is for **learning how AI agents work, from a plain Python loop up to
 LangChain's `create_agent`, and how a state machine controls an agent**.
@@ -20,6 +24,30 @@ The repo will be published on GitHub, so keep it clean and secret-free.
 | Persistent agent | `projects/persistent_agent/` | `specs/persistent_agent/` | E: checkpointer, interrupts, capstone (sections 13-15) |
 
 The full curriculum and progress: `progress/course-tracker.md`.
+
+## How the code is laid out (vanilla_agent so far)
+
+- **The model.** OpenAI's Responses API (`client.responses.create`), model `gpt-6-luna`.
+  Settings live in one place: `projects/vanilla_agent/src/vanilla_agent/config.py`. Key: `OPENAI_API_KEY`.
+- **One module per spec, kept as a snapshot.** Each spec adds a NEW file. It does not change the
+  file before it, so the learner can compare them side by side:
+  `s01_chat.py` + `s01_session.py` + `s01_view.py` (001) → `s02_one_tool_call.py` (002) → `s03_agent_loop.py` (003)
+  → `s04_guarded_agent.py` (004) → `s05_order_machine.py` (005, a state machine with no AI).
+  New parts are marked with comments like `# GUARD 1`.
+  Some code (the tea tools, `INSTRUCTIONS`) is copied on purpose. Don't "clean it up" into a shared module.
+- **File names start with the section number.** A new code file is `sNN_<name>.py` (NN = section, two digits),
+  and its tests are `tests/test_sNN_<name>.py`. Not `NN_<name>.py`: Python cannot import a name that starts with a digit.
+  Shared files keep plain names: `config.py`, `__init__.py`, `conftest.py`. Old specs 001-004 still use the old names (history).
+- **The made-up shop.** "Leaf & Kettle", a tea shop. Tools return JSON strings. Prices in GBP.
+- **History is the memory.** The code appends every output item (reasoning items too) to `history`,
+  then sends the whole list on each call. Tool results go back as `function_call_output` items.
+- **Testable `main`.** Scripts take `main(input_fn=input, client=None)`, so tests pass a fake input and a fake client.
+- **The fake model** is in `projects/vanilla_agent/tests/conftest.py`, given as pytest fixtures:
+  `fake_client`, `make_response`, `make_tool_calls`, `connection_error`, `auth_error`.
+  It builds REAL SDK `Response` objects (`Response.model_validate`), so a wrong shape fails at once.
+  The fake also records every request in `client.calls`, so a test can check what was sent.
+- **New project.** Add it to `members` in the root `pyproject.toml`, and to the root `dependencies`
+  plus `[tool.uv.sources]`, so `uv run pytest` at the root can import it.
 
 ## How we work (from Anthropic's AI-native SDLC playbook)
 
@@ -48,9 +76,8 @@ A small section (for example "one model call") may use a spec folder with only `
   free and give the same result every time. Tests that need an API key are skipped (not failed) when it is missing.
 - **Git: the user commits, not Claude.** Never run `git commit` or `git push`. At the end of a piece of work,
   give the user a ready-to-copy commit message. Never add `Co-Authored-By` or any Claude/AI attribution.
-- **Branches: one per feature, no `develop`.** Each spec gets a branch named like its folder,
-  e.g. `vanilla_agent/003-agent-loop`, made from the latest `main`. Never build on `main`.
-  Finished work goes to `main` through a Pull Request that the user merges. Steps: `specs/README.md`.
+- **Branches: work directly on `main`.** The user chose this on 2026-12-08. No feature branches and no
+  Pull Requests unless the user asks for one. The user commits and pushes to `main`.
 - **Secrets.** Never read, print or change `.env`. Code loads it with python-dotenv. New key names go in `.env.example` (empty values).
 - **No work code here.** This repo is public. Never copy code, names, prompts or data from the user's
   work projects into it. Use made-up examples.
@@ -63,6 +90,9 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 ## Commands
 
 - Tests (all): `uv run pytest` · one project: `uv run pytest projects/<project>`
+- One test: `uv run pytest projects/vanilla_agent/tests/test_s03_agent_loop.py::<test_name>` (add `-v` to see names)
+- Hook tests only: `uv run pytest tests/test_hooks.py`
+- Tests that call the real API carry `@pytest.mark.skipif(not API_KEY, ...)`. With no key, `4 skipped` is normal.
 - uv workspace: each project is a package listed in the root `pyproject.toml` (`[tool.uv.workspace] members`).
   Add a package to one project: `uv add --package <name> <package>` · root dev tools: `uv add --dev <package>`
 - Run a lesson script: `uv run python -m <package>.<module>`
@@ -72,6 +102,8 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 - `protect_env.py` — blocks any tool or command that touches `.env`.
 - `spec_gate.py` — blocks code in `projects/<project>/` unless `specs/<project>/*/plan.md` is Approved or Built.
 - Their tests: `tests/test_hooks.py`.
+- `spec_gate.py` only watches the file tools (Edit/Write). It does not watch Bash. Don't use Bash to get around it.
+- The hooks run with plain `python` (not `uv run`). They use only the standard library, so any Python 3 works.
 
 ## Courses and docs
 
@@ -82,11 +114,12 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 
 ## Setup facts
 
-- Windows 11. Claude Code runs commands in Git Bash. Python 3.13 with `uv` (pinned in `.python-version`).
-- Git repo on branch `main`. No remote yet.
+- macOS, zsh. (The repo was started on Windows 11 with Git Bash.) Python 3.13 with `uv` (pinned in `.python-version`).
+- Git remote `origin` = `git@github-personal:neemydev/agent-state-machines-mastery.git`
+  (`github-personal` is an SSH host alias for the personal account).
 - **GitHub: PERSONAL account only (`neemydev`), never the work one.**
   - Commit identity (set locally in this repo): `neemydev <neemydev@gmail.com>`. Never remove the local setting.
-- `.env` is created by the user from `.env.example`. The model provider is chosen in the first intent.
+- `.env` is created by the user from `.env.example`. Model provider: OpenAI (chosen in vanilla_agent 001).
 
 ## Lessons learned (add a line each time Claude repeats a mistake)
 

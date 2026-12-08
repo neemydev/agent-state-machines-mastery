@@ -6,7 +6,7 @@ import pytest
 from dotenv import dotenv_values
 from openai import OpenAI
 
-from vanilla_agent.agent_loop import TOOLS, list_teas, look_up_tea, main, run_agent
+from vanilla_agent.s03_agent_loop import TOOLS, list_teas, look_up_tea, main, run_agent
 
 QUESTION = {"role": "user", "content": "What's your cheapest tea that is in stock?"}
 

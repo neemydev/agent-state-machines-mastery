@@ -1,7 +1,7 @@
 """A terminal chat with the Leaf & Kettle tea shop agent.
 
-Run it:   uv run python -m vanilla_agent.chat            (with the "show me everything" view)
-          uv run python -m vanilla_agent.chat --quiet    (answers only)
+Run it:   uv run python -m vanilla_agent.s01_chat            (with the "show me everything" view)
+          uv run python -m vanilla_agent.s01_chat --quiet    (answers only)
 
 In the chat:  /history = the full history as JSON,  /quit (or Ctrl+C, Ctrl+D) = leave.
 """
@@ -17,8 +17,8 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from vanilla_agent import config
-from vanilla_agent.session import ChatSession
-from vanilla_agent.view import format_history, format_reply
+from vanilla_agent.s01_session import ChatSession
+from vanilla_agent.s01_view import format_history, format_reply
 
 MISSING_KEY = "Set OPENAI_API_KEY in .env (copy .env.example)."
 
@@ -66,7 +66,7 @@ def main(
             stream.reconfigure(encoding="utf-8", errors="replace")
 
     parser =argparse.ArgumentParser(
-        prog="vanilla_agent.chat", description=f"Chat with the {config.SHOP_NAME} tea shop agent."
+        prog="vanilla_agent.s01_chat", description=f"Chat with the {config.SHOP_NAME} tea shop agent."
     )
     parser.add_argument(
         "--quiet", action="store_true", help='show only the answers, not the "show me everything" view'

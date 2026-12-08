@@ -5,7 +5,7 @@ The model remembers nothing. ChatSession.history is the agent's whole memory.
 import openai
 import pytest
 
-from vanilla_agent.session import ChatSession
+from vanilla_agent.s01_session import ChatSession
 
 INSTRUCTIONS = "You are the support agent for a test tea shop."
 

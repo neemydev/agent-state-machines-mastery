@@ -1,8 +1,8 @@
 """The agent loop with guards: a round limit, and tool errors sent back to the model instead of crashing.
 
-Compare it with agent_loop.py (spec 003). The lines marked GUARD are the new parts.
+Compare it with s03_agent_loop.py (spec 003). The lines marked GUARD are the new parts.
 
-Run it:  uv run python -m vanilla_agent.guarded_agent
+Run it:  uv run python -m vanilla_agent.s04_guarded_agent
 """
 import json
 

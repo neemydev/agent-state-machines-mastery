@@ -1,6 +1,6 @@
 # Plan: loop guards
 
-**Status:** Built  <!-- Draft → Approved → Built → Tested -->
+**Status:** Tested  <!-- Draft → Approved → Built → Tested -->
 **Date:** 2026-11-29
 **Project:** vanilla_agent
 **Built from:** [spec.md](spec.md) (Approved)
