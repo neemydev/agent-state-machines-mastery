@@ -67,6 +67,10 @@ It stops when the model writes a reply instead of asking for a tool.
 The `while` loop at the heart of every agent: send messages to the model; if it asks for a tool,
 run the tool, add the result to the messages, and go again. If not, return its reply.
 
+### Agent state
+The dict that holds everything the chat keeps between messages: `{"step": "browsing", "history": [...]}`.
+In section 7, LangGraph calls this the graph's state.
+
 ### Error as a tool result
 Sending a tool's error back to the model as a normal `function_call_output`, instead of crashing.
 Example: `{"error": "We do not sell jasmine. Call list_teas for the names."}`. The model reads it and recovers.
@@ -74,6 +78,10 @@ Example: `{"error": "We do not sell jasmine. Call list_teas for the names."}`. T
 ### Guard
 A check in your code that stops a bad outcome, whatever the model does.
 Examples: a round limit, or a `try/except` around every tool run.
+
+### Lead
+A customer who wants to buy, especially in bulk, whose contact details we save for the sales team.
+Example: `{"name": "Sam", "email": "sam@example.com", "quantity": "20 kg green"}`. It is personal data: never commit it.
 
 ### Message history
 The list of all messages so far (user, model, tool results). The model remembers nothing between calls,
@@ -87,6 +95,18 @@ One trip around the agent loop: one model call, plus running the tools it asked 
 The most rounds the agent loop may run before it gives up, e.g. `MAX_ROUNDS = 5`.
 `for rounds in range(1, MAX_ROUNDS + 1)` always ends; `while True` can run forever.
 
+### Signal tool
+A tool that does no real work. It only tells your code something, so your code can act on it.
+Example: `start_lead` saves nothing; it tells the code "this customer looks like a lead", and the code moves the step.
+
+### Step (agent step)
+The agent's current state, like `browsing` or `collecting_lead`. It picks the tools and the step prompt.
+Only your code moves it, after a tool worked. (Not the same as a "step limit", which counts rounds.)
+
+### Step prompt
+Extra instructions for the current step only, added to the main instructions on each call.
+Example: "Ask for their name, email and how much tea they need." It is not saved in the history.
+
 ### Stop condition
 The rule that ends the agent loop. Ours: the model's reply has **no** `function_call` items.
 Some text in the reply is not enough. "Let me check..." plus a tool request means keep going.
@@ -99,6 +119,10 @@ The model never runs it. It returns a [function call item](#function-call-item) 
 ### Tool dispatch
 Picking the right function from the tool name the model sent. The simplest way is a dict:
 `TOOL_FUNCTIONS = {"list_teas": list_teas, "look_up_tea": look_up_tea}`, then `TOOL_FUNCTIONS[call.name]`.
+
+### Tool filter
+Sending the model only the tools the current step allows. A tool that is not sent cannot be chosen.
+Example: in `browsing` the model gets `list_teas`, `look_up_tea` and `start_lead`, but not `save_lead`.
 
 ## State machines
 

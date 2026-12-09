@@ -21,8 +21,8 @@ Layer 0  The model API         messages in, one message out                     
 - [x] 4. Where the loop hurts — step limits, tool errors, more tools. Why frameworks exist. · spec `vanilla_agent/004-loop-guards`
 
 ## Part B — What a state machine is · project `vanilla_agent`
-- [ ] 5. State machine basics (in progress) — states, events, transitions. Example: an order goes `placed → paid → shipped`.
-- [ ] 6. A state machine that controls an agent — a `step` field picks the prompt and the tools; tools move the step.
+- [x] 5. State machine basics — states, events, transitions. Example: an order goes `placed → paid → shipped`. · spec `vanilla_agent/005-order-state-machine`
+- [ ] 6. A state machine that controls an agent (in progress) — a `step` field picks the prompt and the tools; tools move the step. · spec `vanilla_agent/006-lead-capture-agent` (Tested) · next: spec `vanilla_agent/007-leads-and-complaints` (intent Draft, 2 open questions)
 
 ## Part C — LangGraph, the state machine library · project `langgraph_agent`
 - [ ] 7. `StateGraph` from scratch — the Part A agent as a graph: a model node, a tools node, a conditional edge.

@@ -32,7 +32,9 @@ The full curriculum and progress: `progress/course-tracker.md`.
 - **One module per spec, kept as a snapshot.** Each spec adds a NEW file. It does not change the
   file before it, so the learner can compare them side by side:
   `s01_chat.py` + `s01_session.py` + `s01_view.py` (001) → `s02_one_tool_call.py` (002) → `s03_agent_loop.py` (003)
-  → `s04_guarded_agent.py` (004) → `s05_order_machine.py` (005, a state machine with no AI).
+  → `s04_guarded_agent.py` (004) → `s05_order_machine.py` (005, a state machine with no AI)
+  → `s06_lead_agent.py` (006, a `step` picks the tools; leads saved to `data/leads.jsonl`, which is git-ignored).
+  Next: `s06_support_agent.py` (007, leads + complaints with a hub step; see `specs/vanilla_agent/007-*/intent.md`).
   New parts are marked with comments like `# GUARD 1`.
   Some code (the tea tools, `INSTRUCTIONS`) is copied on purpose. Don't "clean it up" into a shared module.
 - **File names start with the section number.** A new code file is `sNN_<name>.py` (NN = section, two digits),
@@ -114,7 +116,11 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 
 ## Setup facts
 
-- macOS, zsh. (The repo was started on Windows 11 with Git Bash.) Python 3.13 with `uv` (pinned in `.python-version`).
+- Two laptops: macOS (zsh) and Windows 11 (Git Bash / PowerShell). Code must run on both.
+  Python 3.13 with `uv` (pinned in `.python-version`).
+- **Windows trap:** piped output uses the old cp1252 encoding, so printing `→`, `£` or an emoji can crash.
+  A script that prints such characters calls `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` in `main`,
+  and has a test with a fake cp1252 screen (see `test_s01_chat.py`, `test_s05_order_machine.py`).
 - Git remote `origin` = `git@github-personal:neemydev/agent-state-machines-mastery.git`
   (`github-personal` is an SSH host alias for the personal account).
 - **GitHub: PERSONAL account only (`neemydev`), never the work one.**

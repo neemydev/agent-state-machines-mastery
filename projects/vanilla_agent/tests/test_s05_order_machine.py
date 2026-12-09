@@ -2,6 +2,9 @@
 
 No model and no network: these tests are free and give the same result every time.
 """
+import io
+import sys
+
 import pytest
 
 from vanilla_agent.s05_order_machine import EVENTS, START, STATES, TRANSITIONS, MoveRefused, Order, main
@@ -237,3 +240,16 @@ def test_demo_ctrl_d_or_ctrl_c_leaves_quietly(key):
         raise key
 
     main(input_fn=press)  # no traceback: the test fails if main lets the error out
+
+
+def test_demo_story_arrow_does_not_crash_a_cp1252_screen(monkeypatch):
+    # Bug found in a real run on Windows: piped output uses the old cp1252 encoding,
+    # which has no "→", so printing the story crashed the demo. (Same bug as spec 001's emoji.)
+    raw = io.BytesIO()
+    screen = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+    monkeypatch.setattr(sys, "stdout", screen)
+
+    main(input_fn=typed("pay", "/log", "/quit"))
+
+    screen.flush()
+    assert "story: placed → paid" in raw.getvalue().decode("utf-8")

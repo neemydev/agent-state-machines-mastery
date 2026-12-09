@@ -1,6 +1,6 @@
 # Plan: order state machine (spec vanilla_agent/005)
 
-**Status:** Built  <!-- Draft → Approved → Built → Tested -->
+**Status:** Tested  <!-- Draft → Approved → Built → Tested -->
 **Date:** 2026-12-08
 **Project:** vanilla_agent
 **Built from:** [spec.md](spec.md) (Approved)
@@ -215,3 +215,12 @@ printed `Leaf & Kettle agent (with guards). Type /quit to leave.`
 - **The table test compares against the spec's rules written out by hand** (`SPEC_RULES`), not against `TRANSITIONS`
   itself. Otherwise a wrong rule in the table would test against itself and pass.
 - **Added:** the "do the tests catch a bad rule?" check above. Not in the plan, but it proves the 42-pair test has teeth.
+
+### Bug fix after building (2026-12-08)
+
+- **Found in a real run on Windows:** with piped output, `/log` and the final story line crashed with
+  `UnicodeEncodeError: 'charmap' codec can't encode character '\u2192'`. Windows pipes use the old cp1252 encoding,
+  which has no `→`. It did not show on macOS or in a normal terminal, and pytest's captured output hid it.
+- **Failing test first:** `test_demo_story_arrow_does_not_crash_a_cp1252_screen` (a fake cp1252 screen) failed with the same error.
+- **Fix:** `main` writes UTF-8 (`sys.stdout.reconfigure(encoding="utf-8", errors="replace")`), the same fix as `s01_chat.py`.
+- After the fix: the new test passes, `uv run pytest -q` → `135 passed`, and the piped demo prints `story: placed → paid`.

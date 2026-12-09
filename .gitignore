@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Saved leads (personal data) from the lead capture agent - never publish
+data/
+
 # Python
 .venv/
 __pycache__/

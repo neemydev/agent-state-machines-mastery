@@ -4,6 +4,7 @@ In section 6 the same idea goes inside the agent loop: the step picks the tools,
 
 Run it:  uv run python -m vanilla_agent.s05_order_machine
 """
+import sys
 
 # 1. THE RULEBOOK: (state now, event) -> next state. The ONLY place the rules live.
 #    Anything not in this table is forbidden.
@@ -66,6 +67,11 @@ class Order:
 
 # 4. THE DEMO: you are the outside world. You type the events.
 def main(input_fn=input) -> None:
+    # The story uses "→". On Windows, piped output uses the old cp1252 encoding, which has no "→",
+    # so printing it would crash. Write UTF-8 instead (the same fix as s01_chat.py).
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
     order = Order()
     print("Leaf & Kettle order machine. Type an event, /log for the story, /quit to leave.")
 
