@@ -34,7 +34,8 @@ The full curriculum and progress: `progress/course-tracker.md`.
   `s01_chat.py` + `s01_session.py` + `s01_view.py` (001) → `s02_one_tool_call.py` (002) → `s03_agent_loop.py` (003)
   → `s04_guarded_agent.py` (004) → `s05_order_machine.py` (005, a state machine with no AI)
   → `s06_lead_agent.py` (006, a `step` picks the tools; leads saved to `data/leads.jsonl`, which is git-ignored).
-  Next: `s06_support_agent.py` (007, leads + complaints with a hub step; see `specs/vanilla_agent/007-*/intent.md`).
+  → `s06_support_agent.py` (007, a hub step with two workflows, leads + complaints; look tools in every step;
+  complaints saved to `data/complaints.jsonl`).
   New parts are marked with comments like `# GUARD 1`.
   Some code (the tea tools, `INSTRUCTIONS`) is copied on purpose. Don't "clean it up" into a shared module.
 - **File names start with the section number.** A new code file is `sNN_<name>.py` (NN = section, two digits),

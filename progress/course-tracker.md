@@ -22,10 +22,11 @@ Layer 0  The model API         messages in, one message out                     
 
 ## Part B — What a state machine is · project `vanilla_agent`
 - [x] 5. State machine basics — states, events, transitions. Example: an order goes `placed → paid → shipped`. · spec `vanilla_agent/005-order-state-machine`
-- [ ] 6. A state machine that controls an agent (in progress) — a `step` field picks the prompt and the tools; tools move the step. · spec `vanilla_agent/006-lead-capture-agent` (Tested) · next: spec `vanilla_agent/007-leads-and-complaints` (intent Draft, 2 open questions)
+- [x] 6. A state machine that controls an agent — a `step` field picks the prompt and the tools; tools move the step. · spec `vanilla_agent/006-lead-capture-agent` · spec `vanilla_agent/007-leads-and-complaints`
 
 ## Part C — LangGraph, the state machine library · project `langgraph_agent`
 - [ ] 7. `StateGraph` from scratch — the Part A agent as a graph: a model node, a tools node, a conditional edge.
+  - Carried over from spec 007 (lesson 06, Findings 7-9): sharper `go_back` wording; keep half-collected details in the state (custom state fields); a `check_complaint` look tool.
 - [ ] 8. State and reducers — how nodes return updates; `MessagesState`; append vs replace.
 - [ ] 9. `Command` — a tool that changes state, not only returns text.
 

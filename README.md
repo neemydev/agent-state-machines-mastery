@@ -29,7 +29,7 @@ The same support agent, built four times, one layer higher each time. Comparing 
 
 | | Project | What it builds | Status |
 |:---:|---|---|:---:|
-| 🧱 | `projects/vanilla_agent/` | The agent loop and a step machine in plain Python | 🟡 Sections 1-5 |
+| 🧱 | `projects/vanilla_agent/` | The agent loop and a step machine in plain Python | 🟡 Sections 1-6 |
 | 🕸️ | `projects/langgraph_agent/` | The same agent as a LangGraph `StateGraph` | ⏳ Planned |
 | 🧩 | `projects/langchain_agent/` | The same agent with `create_agent` and middleware | ⏳ Planned |
 | 💾 | `projects/persistent_agent/` | Memory across turns, pauses for a human, capstone | ⏳ Planned |
@@ -46,6 +46,7 @@ Run any of them with `uv run python -m vanilla_agent.<file name without .py>`.
 | 3 | The agent loop | [03](lessons/03-agent-loop.md) | [003](specs/vanilla_agent/003-agent-loop/) | [s03_agent_loop.py](projects/vanilla_agent/src/vanilla_agent/s03_agent_loop.py) |
 | 4 | Where the loop hurts (guards) | [04](lessons/04-where-the-loop-hurts.md) | [004](specs/vanilla_agent/004-loop-guards/) | [s04_guarded_agent.py](projects/vanilla_agent/src/vanilla_agent/s04_guarded_agent.py) |
 | 5 | State machine basics | [05](lessons/05-state-machine-basics.md) | [005](specs/vanilla_agent/005-order-state-machine/) | [s05_order_machine.py](projects/vanilla_agent/src/vanilla_agent/s05_order_machine.py) |
+| 6 | A state machine controls an agent | [06](lessons/06-state-machine-controls-an-agent.md) | [006](specs/vanilla_agent/006-lead-capture-agent/) · [007](specs/vanilla_agent/007-leads-and-complaints/) | [s06_lead_agent.py](projects/vanilla_agent/src/vanilla_agent/s06_lead_agent.py) · [s06_support_agent.py](projects/vanilla_agent/src/vanilla_agent/s06_support_agent.py) |
 
 ## 🧭 The layers
 

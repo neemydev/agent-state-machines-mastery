@@ -315,6 +315,125 @@ After the first `save_lead`, the step has moved, so the second call is blocked. 
 weak spot), they are gone. A real agent keeps them in the state, for example `state["lead"] = {"name": "Naeem"}`.
 These are **custom state fields**, and LangGraph uses them heavily from section 7.
 
+## How to design a step machine (2026-12-09)
+
+The findings above lead to a few design rules. They came from two questions: "can a state machine go back?"
+and "search tools are needed in every step, right?"
+
+### A state machine can go back
+
+Going back is just one more row in the table: `("collecting_lead", "go_back"): "browsing"`.
+The real rule is: **only moves that are in the table are allowed.** Back, forward or sideways.
+
+The order in section 5 could not go back, because the real world cannot: money that was paid cannot be "un-paid",
+only refunded. That gives two kinds of state machine:
+
+| Kind | What it follows | Going back? |
+|---|---|---|
+| **Thing machine** (section 5, the order) | The life of a real thing | Usually no. The order cannot un-ship. |
+| **Conversation machine** (this section, `step`) | Where the chat is now | **Yes, it must.** People change their minds. |
+
+### Look tools everywhere, action tools locked
+
+| Group | What it does | Example | Allowed in |
+|---|---|---|---|
+| **Look tools** (read-only) | Only reads. Changes nothing. | `list_teas`, `look_up_tea`, search a knowledge base | **Every step.** A wrong call does no harm. |
+| **Action tools** | Saves, sends, files, pays | `save_lead`, `file_complaint`, `issue_refund` | **Only their own step.** |
+
+**The state machine exists to guard the action tools.** List the look tools once, and add them to every step:
+
+```python
+ALWAYS_TOOLS = ["list_teas", "look_up_tea"]
+STEP_TOOLS = {"browsing": ["start_lead", "start_complaint"], "collecting_lead": ["save_lead", "go_back"]}
+tools_now = ALWAYS_TOOLS + STEP_TOOLS[step]     # Finding 2 can't happen again
+```
+
+### Steps and workflows are not the same thing
+
+- A **step** is where the chat is now. It decides which tools are allowed.
+- A **workflow** is a path of steps from the hub and back, made to finish one job.
+
+Spec 007 has **3 steps but 2 workflows**. `browsing` is the hub (home), not a workflow.
+Small workflows fit in one step. A bigger one can need more steps:
+
+```text
+browsing → collecting_refund → waiting_for_approval → browsing
+           └──────── one workflow, two steps ──────────┘
+```
+
+**Is it an agent or a workflow? Both.** In Anthropic's "Building effective agents", a *workflow* means the code picks
+the path, and an *agent* means the model picks what to do next. A step machine mixes them:
+
+| Level | Who decides | So it is... |
+|---|---|---|
+| **Between steps** (which workflow, when it ends) | The **table** in your code | a workflow: fixed rails |
+| **Inside a step** (what to ask, which look tool, what to say) | The **model** | an agent: free to talk |
+
+**The model drives freely inside the lane. The state machine decides which lanes exist.**
+
+### Adding a workflow = adding a spoke
+
+With a hub, a new workflow (for example refunds) is a few new rows. Lead and complaint do not change:
+
+```python
+STEP_TOOLS["browsing"]          += ["start_refund"]
+STEP_TOOLS["collecting_refund"]  = ["issue_refund", "go_back"]
+MOVES[("browsing", "start_refund")]           = "collecting_refund"
+MOVES[("collecting_refund", "issue_refund")]  = "browsing"
+MOVES[("collecting_refund", "go_back")]       = "browsing"
+```
+
+The limit: with about 20 workflows, the hub's tool list gets long and the model picks wrong more often.
+Then you group them (a "money" hub, an "orders" hub). LangGraph calls a graph inside a graph a **subgraph** (Part C).
+
+### The design checklist
+
+1. **List the actions**: the tools that change something. No action means no step is needed.
+2. **A new step only when the allowed actions change.** Not one step per question ("ask name", "ask email").
+   One `collecting_lead` step, and `save_lead` checks that every field is there.
+3. **Look tools in every step.** Action tools only in their own step.
+4. **One hub, many spokes.** Every workflow starts and ends at the hub.
+5. **No dead ends.** Every step has a way back to the hub (`go_back`). Test it, like section 5's "every state can be reached".
+6. **Only code moves the step**, and only after a tool works. Words never move it (Finding 1).
+7. **Actions that cannot be undone get extra guards.** No back move, and maybe a confirm step or a human check
+   (section 14, interrupts). A duplicate lead is cheap. A double refund is not.
+
+## What we found when testing spec 007 (2026-12-10)
+
+Spec 007 (`s06_support_agent.py`) fixed Findings 1-5. Then we chatted with it for real. **The state machine did its
+job**: every move was in the table, nothing wrong was saved, and `file_complaint` refused `1235` but took `lk-1235`.
+But the chat showed a new idea:
+
+> **The table decides which moves are POSSIBLE. The model still decides which possible move to TAKE.**
+
+### Finding 7: an allowed move, at the wrong moment
+
+```text
+--- (step: collecting_complaint) ---        ← half-way through a green tea complaint
+you: do you sell any other tea as well?
+model asks:  go_back {"reason":"Customer wants to ask about other teas"}   ← should have stayed
+```
+
+`list_teas` was in the step, and the step prompt said "stay in this step". The model left anyway, and the complaint
+was dropped. B cannot stop it, because `go_back` **is** allowed there. This is a "guide" problem, not an "enforce"
+problem: **the step prompt guides, the tool filter enforces.** Only better wording (or keeping the details safe) helps.
+
+### Finding 8: a format check cannot catch a made-up value
+
+The model asked "is it **LK-1235**?", adding the `LK-` itself. Had it sent that straight away, the format check
+(option A) would have said yes. **A check can only be as strong as the data it checks against.** A list of real
+orders (option B) would have caught it.
+
+### Finding 9: a question with no tool gets answered from memory
+
+"Tell me about my complaint" had no tool. The model answered from the history. A `check_complaint(ticket)` would be a
+**look tool**, so it belongs in `ALWAYS_TOOLS` (the same lesson as Finding 2).
+
+### Carried into section 7
+1. Sharper `go_back` wording: "only when the customer wants to stop this request; NOT for tea questions".
+2. Keep half-collected details in the state (custom state fields), so leaving a step loses nothing.
+3. A `check_complaint` look tool.
+
 ## Connects to
 - **Section 4 (guards):** the round limit, `run_tool`'s safety net, and errors as tool results all stay.
   A blocked tool (B) and a bad email are just more error results.

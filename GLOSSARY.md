@@ -59,6 +59,10 @@ The description of a tool that you send to the model in `tools=`: its `name`, a 
 
 ## Agents
 
+### Action tool
+A tool that changes something: it saves, sends, files or pays. A wrong call can do harm, so a step machine
+allows it only in its own step. Example: `save_lead`, `file_complaint`. The opposite of a look tool.
+
 ### Agent
 A program that lets a model decide what to do next, in a loop: call a tool, read the result, decide again.
 It stops when the model writes a reply instead of asking for a tool.
@@ -79,9 +83,17 @@ Example: `{"error": "We do not sell jasmine. Call list_teas for the names."}`. T
 A check in your code that stops a bad outcome, whatever the model does.
 Examples: a round limit, or a `try/except` around every tool run.
 
+### Hub step
+The "home" step of a step machine. Every workflow starts from it and comes back to it, so the customer can
+change their mind. Example: `browsing` in `s06_support_agent.py`. Adding a workflow adds one spoke, not new links everywhere.
+
 ### Lead
 A customer who wants to buy, especially in bulk, whose contact details we save for the sales team.
 Example: `{"name": "Sam", "email": "sam@example.com", "quantity": "20 kg green"}`. It is personal data: never commit it.
+
+### Look tool (read-only tool)
+A tool that only reads and changes nothing. A wrong call does no harm, so it can be in every step.
+Example: `list_teas`, `look_up_tea`, a knowledge-base search. In code: `ALWAYS_TOOLS`.
 
 ### Message history
 The list of all messages so far (user, model, tool results). The model remembers nothing between calls,

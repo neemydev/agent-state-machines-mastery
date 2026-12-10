@@ -1,12 +1,12 @@
 # Intent: leads and complaints
 
-**Status:** Draft  <!-- Draft → Approved -->
+**Status:** Approved  <!-- Draft → Approved -->
 **Author:** neemydev
 **Date:** 2026-12-09
 **Lesson:** [lessons/06-state-machine-controls-an-agent.md](../../../lessons/06-state-machine-controls-an-agent.md) (section "What we found when testing")
 
 > Stage 1 — PLAN. Written in the user's own words. No technical design here.
-> **Still a draft:** two questions at the bottom must be answered before approval.
+> Questions answered (see the bottom). Approved by the user on 2026-12-10.
 
 ## Problem
 I tested spec 006's lead agent for real and found weak spots:
@@ -52,10 +52,6 @@ I start `uv run python -m vanilla_agent.s06_support_agent` and:
   the state (custom state fields, from section 7).
 - **Tests:** short tests with the fake client ($0). Real-API tests are skipped when there is no key.
 
-## Open questions (answer these before approval)
-1. **Is the hub design OK?** Three steps, a `go_back` tool, and finished flows returning to `browsing`.
-   (Claude recommends yes. Details and the 3 options: lesson 06, "Finding 4".)
-2. **How should `file_complaint` check the order number?**
-   - **A.** The format only: `LK-` followed by 4 digits, like `LK-1001`.
-   - **B.** It must be a real order in a small made-up list (Claude recommends B), so the model can say
-     "I'm sorry your green tea arrived damaged".
+## Answers (2026-12-09)
+1. **Hub design: yes.** Three steps, a `go_back` tool, and finished flows return to `browsing`.
+2. **Order number check: A, the format only.** `LK-` followed by 4 digits, like `LK-1001`. No list of real orders.
