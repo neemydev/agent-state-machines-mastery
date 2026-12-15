@@ -3,7 +3,7 @@
 Short, simple explanations of the terms, features and ideas used in this project.
 Each entry is 2-3 lines. Grouped by topic, A-Z inside each group.
 
-**Contents:** [Model calls](#model-calls) · [Agents](#agents) · [State machines](#state-machines) · [LangGraph](#langgraph) · [LangChain](#langchain) · [How we work (SDLC)](#how-we-work-sdlc) · [Claude Code](#claude-code)
+**Contents:** [Model calls](#model-calls) · [Agents](#agents) · [State machines](#state-machines) · [The agent stack](#the-agent-stack) · [LangGraph](#langgraph) · [LangChain](#langchain) · [How we work (SDLC)](#how-we-work-sdlc) · [Claude Code](#claude-code)
 
 ---
 
@@ -164,6 +164,20 @@ Example: the event "payment received" moves an order from `placed` to `paid`.
 ### Transition table
 All the allowed moves of a state machine, written as data in one place.
 Example: `{("placed", "pay"): "paid", ...}`. Any move not in the table is forbidden by default.
+
+## The agent stack
+
+### Framework (agent framework)
+Ready-made building blocks for agents (models, tools, the agent loop), so you write less code.
+Example: LangChain and its `create_agent`. Frameworks usually run on top of a runtime.
+
+### Harness (agent harness)
+A complete, ready-made agent with tools already included (planning, files, helpers). You mostly configure it.
+Example: Deep Agents, Claude Agent SDK.
+
+### Runtime (agent runtime)
+The part that runs your steps and looks after them: keeps the state, saves progress, pauses, recovers after a crash.
+Example: LangGraph. A recipe lists the steps; the runtime is the kitchen manager who runs them.
 
 ## LangGraph
 
