@@ -25,7 +25,7 @@ The repo will be published on GitHub, so keep it clean and secret-free.
 
 The full curriculum and progress: `progress/course-tracker.md`.
 
-## How the code is laid out (vanilla_agent so far)
+## How the code is laid out
 
 - **The model.** OpenAI's Responses API (`client.responses.create`), model `gpt-6-luna`.
   Settings live in one place: `projects/vanilla_agent/src/vanilla_agent/config.py`. Key: `OPENAI_API_KEY`.
@@ -49,6 +49,11 @@ The full curriculum and progress: `progress/course-tracker.md`.
   `fake_client`, `make_response`, `make_tool_calls`, `connection_error`, `auth_error`.
   It builds REAL SDK `Response` objects (`Response.model_validate`), so a wrong shape fails at once.
   The fake also records every request in `client.calls`, so a test can check what was sent.
+- **langgraph_agent: one folder per topic.** `src/langgraph_agent/workflows/` (7.1) holds one file per workflow shape:
+  `s07_sequential.py`, `s07_parallel.py`, `s07_conditional.py`, `s07_loop.py`, `s07_send.py`. No model: every node
+  is a plain function. Each file has the same parts in order: prices, state, nodes, routing function, `build_graph()`,
+  `run_in_ticks()`, `main()`. Tests mirror the folders: `tests/workflows/test_s07_<shape>.py`.
+  Run one: `uv run python -m langgraph_agent.workflows.s07_loop`. Later sections get their own folder next to `workflows`.
 - **New project.** Add it to `members` in the root `pyproject.toml`, and to the root `dependencies`
   plus `[tool.uv.sources]`, so `uv run pytest` at the root can import it.
 

@@ -134,6 +134,10 @@ Picking the right function from the tool name the model sent. The simplest way i
 
 ### Tool filter
 Sending the model only the tools the current step allows. A tool that is not sent cannot be chosen.
+
+### Workflow
+A plan of steps that you draw in advance. You decide the path, not the model (in an agent, the model decides).
+Example: find the price → add postage → write the receipt. In LangGraph, a workflow is a graph.
 Example: in `browsing` the model gets `list_teas`, `look_up_tea` and `start_lead`, but not `save_lead`.
 
 ## State machines
@@ -181,6 +185,10 @@ Example: LangGraph. A recipe lists the steps; the runtime is the kitchen manager
 
 ## LangGraph
 
+### Conditional edge (routing function)
+An arrow that picks the next node. A small routing function reads the state and returns the next node's name.
+It changes nothing; it only points. Example: `"complaint_flow"` if `kind` is `"complaint"`, else `"sales_flow"`.
+
 ### Edge
 A link that says which node runs next. A conditional edge picks the next node from the state,
 for example "if the model asked for a tool, go to `tools`; else stop".
@@ -193,9 +201,21 @@ Example: the `model` node calls the model; the `tools` node runs the tools it as
 LangGraph's round limit: the most steps one run may take. Past it, LangGraph raises `GraphRecursionError`.
 Set it with `{"recursion_limit": 10}` in the config. The Python default is very high (10,007 since 1.1.4).
 
+### Reducer
+The rule for how an update joins the state: replace the old value (the default), or add to it.
+`Annotated[list, operator.add]` means "add new items to the list". Needed when parallel nodes write the same key.
+
+### Send
+Run one node many times in parallel, each time with its own small input. You use it when the number is only known
+while the graph runs. Example: `Send("price_item", {"tea": "green"})`, once for each tea in the basket.
+
 ### StateGraph
 LangGraph's class for building a state machine: you add nodes, edges and a state shape, then compile it.
 The compiled graph runs the loop for you.
+
+### Super-step (tick)
+One round of the graph. Nodes that run in parallel share the same tick: they all start from the same state,
+and their updates are merged when they all finish. The recursion limit counts ticks.
 
 ## LangChain
 

@@ -28,8 +28,8 @@ Layer 0  The model API         messages in, one message out                     
 
 ## Part C — LangGraph, the state machine library · project `langgraph_agent`
 
-- [ ] 7.0 LangGraph: the big picture (in progress) (mini lesson, no code) — what LangGraph is, why we use it instead of only LangChain, and all its main parts: state, nodes, edges, reducers, `Command`, checkpointers, interrupts, and more.
-- [ ] 7.1 Workflows in LangGraph (code) — build the basic shapes as small graphs: sequential, parallel, conditional, loop (and a taste of `Send`). Tea shop examples.
+- [X] 7.0 LangGraph: the big picture (mini lesson, no code) — what LangGraph is, why we use it instead of only LangChain, and all its main parts: state, nodes, edges, reducers, `Command`, checkpointers, interrupts, and more.
+- [X] 7.1 Workflows in LangGraph (code) — build the basic shapes as small graphs: sequential, parallel, conditional, loop (and a taste of `Send`). Tea shop examples. · spec `langgraph_agent/001-workflow-shapes`
 - [ ] 7.2 `StateGraph` from scratch — the Part A agent as a graph: a model node, a tools node, a conditional edge.
 - [ ] 8. State and reducers — how nodes return updates; `MessagesState`; append vs replace.
   - Carried over from spec 007 (lesson 06, Findings 6-7): keep half-collected details (the lead, the complaint) in the state as custom fields, so leaving a step loses nothing.

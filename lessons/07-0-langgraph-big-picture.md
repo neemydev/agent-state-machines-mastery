@@ -75,11 +75,11 @@ LangGraph is a full runtime: it saves after every step, pauses and resumes, surv
 So "a runtime for **long-running, stateful** agents" means: it runs your agent's steps and keeps its data safe,
 even when a run lasts minutes or days (long-running) and must keep its data the whole time (stateful).
 
-| Word | Means | Example |
-|---|---|---|
-| **Runtime** | Runs your steps and looks after them (saving, pausing, recovering) | LangGraph (also Temporal, Inngest) |
-| **Framework** | Ready-made building blocks, so you write less code | LangChain |
-| **Harness** | A complete agent with tools included; you mostly configure it | Deep Agents, Claude Agent SDK |
+| Word                | Means                                                              | Example                            |
+| ------------------- | ------------------------------------------------------------------ | ---------------------------------- |
+| **Runtime**   | Runs your steps and looks after them (saving, pausing, recovering) | LangGraph (also Temporal, Inngest) |
+| **Framework** | Ready-made building blocks, so you write less code                 | LangChain                          |
+| **Harness**   | A complete agent with tools included; you mostly configure it      | Deep Agents, Claude Agent SDK      |
 
 ### So: LangGraph or LangChain?
 

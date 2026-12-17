@@ -30,7 +30,7 @@ The same support agent, built four times, one layer higher each time. Comparing 
 | | Project | What it builds | Status |
 |:---:|---|---|:---:|
 | 🧱 | `projects/vanilla_agent/` | The agent loop and a step machine in plain Python | 🟡 Sections 1-6 |
-| 🕸️ | `projects/langgraph_agent/` | The same agent as a LangGraph `StateGraph` | ⏳ Planned |
+| 🕸️ | `projects/langgraph_agent/` | The same agent as a LangGraph `StateGraph` | 🟡 Section 7.1 |
 | 🧩 | `projects/langchain_agent/` | The same agent with `create_agent` and middleware | ⏳ Planned |
 | 💾 | `projects/persistent_agent/` | Memory across turns, pauses for a human, capstone | ⏳ Planned |
 
@@ -47,6 +47,16 @@ Run any of them with `uv run python -m vanilla_agent.<file name without .py>`.
 | 4 | Where the loop hurts (guards) | [04](lessons/04-where-the-loop-hurts.md) | [004](specs/vanilla_agent/004-loop-guards/) | [s04_guarded_agent.py](projects/vanilla_agent/src/vanilla_agent/s04_guarded_agent.py) |
 | 5 | State machine basics | [05](lessons/05-state-machine-basics.md) | [005](specs/vanilla_agent/005-order-state-machine/) | [s05_order_machine.py](projects/vanilla_agent/src/vanilla_agent/s05_order_machine.py) |
 | 6 | A state machine controls an agent | [06](lessons/06-state-machine-controls-an-agent.md) | [006](specs/vanilla_agent/006-lead-capture-agent/) · [007](specs/vanilla_agent/007-leads-and-complaints/) | [s06_lead_agent.py](projects/vanilla_agent/src/vanilla_agent/s06_lead_agent.py) · [s06_support_agent.py](projects/vanilla_agent/src/vanilla_agent/s06_support_agent.py) |
+
+### 🕸️ langgraph_agent, section by section
+
+One folder per topic. Run any file with `uv run python -m langgraph_agent.<folder>.<file name without .py>`,
+for example `uv run python -m langgraph_agent.workflows.s07_loop`.
+
+| # | Section | Lesson | Spec | Code |
+|:---:|---|---|---|---|
+| 7.0 | LangGraph: the big picture (no code) | [07.0](lessons/07-0-langgraph-big-picture.md) | — | — |
+| 7.1 | Workflows in LangGraph (no model) | [07.1](lessons/07-1-workflows-in-langgraph.md) | [001](specs/langgraph_agent/001-workflow-shapes/) | [workflows/](projects/langgraph_agent/src/langgraph_agent/workflows/): [s07_sequential.py](projects/langgraph_agent/src/langgraph_agent/workflows/s07_sequential.py) · [s07_parallel.py](projects/langgraph_agent/src/langgraph_agent/workflows/s07_parallel.py) · [s07_conditional.py](projects/langgraph_agent/src/langgraph_agent/workflows/s07_conditional.py) · [s07_loop.py](projects/langgraph_agent/src/langgraph_agent/workflows/s07_loop.py) · [s07_send.py](projects/langgraph_agent/src/langgraph_agent/workflows/s07_send.py) |
 
 ## 🧭 The layers
 
