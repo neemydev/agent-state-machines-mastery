@@ -127,7 +127,8 @@ Add terms the user asks for. When a new key term comes up, **suggest** adding it
 - **Windows trap:** piped output uses the old cp1252 encoding, so printing `→`, `£` or an emoji can crash.
   A script that prints such characters calls `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` in `main`,
   and has a test with a fake cp1252 screen (see `test_s01_chat.py`, `test_s05_order_machine.py`).
-- Git remote `origin` = `git@github-personal:neemydev/agent-state-machines-mastery.git`
+- Git remote `origin` = `git@github-personal:neemydev/agentic-ai-mastery.git`
+  (renamed from `agent-state-machines-mastery` on 2026-12-22; the local folder keeps the old name).
   (`github-personal` is an SSH host alias for the personal account).
 - **GitHub: PERSONAL account only (`neemydev`), never the work one.**
   - Commit identity (set locally in this repo): `neemydev <neemydev@gmail.com>`. Never remove the local setting.

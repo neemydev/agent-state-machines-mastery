@@ -4,13 +4,13 @@ requires-python = ">=3.13"
 
 [manifest]
 members = [
-    "agent-state-machines-mastery",
+    "agentic-ai-mastery",
     "langgraph-agent",
     "vanilla-agent",
 ]
 
 [[package]]
-name = "agent-state-machines-mastery"
+name = "agentic-ai-mastery"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

@@ -1,9 +1,10 @@
 <div align="center">
 
-# Agent State Machines Mastery
+# Agentic AI Mastery
 
 **Learning how AI agents work — from a plain Python loop to LangChain's `create_agent` —
-and how a state machine controls what an agent may do.**
+and how a state machine controls what an agent may do.
+Then, from scratch, everything the NVIDIA Agentic AI Professional (NCP-AAI) exam covers.**
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-state%20machines-1C3C3C)](https://docs.langchain.com)
@@ -81,7 +82,7 @@ You need: **Python 3.13** and **[uv](https://docs.astral.sh/uv/)**.
 
 ```bash
 git clone <this repo>
-cd agent-state-machines-mastery
+cd agentic-ai-mastery
 
 cp .env.example .env      # then fill in your own key
 uv sync                   # install dependencies
